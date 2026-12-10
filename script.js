@@ -798,7 +798,10 @@ function applySvPanelMedia(input, key) {
   const track = document.getElementById('leadersTrack');
   const viewport = document.getElementById('leadersViewport');
   if (!track || !viewport) return;
-  const GAP = 16;
+  function gapPx() {
+    var g = parseFloat(getComputedStyle(track).columnGap || getComputedStyle(track).gap);
+    return isNaN(g) ? 20 : g;
+  }
   let current = 0;
   let autoTimer = null;
   let stepPx = 0;
@@ -813,28 +816,50 @@ function applySvPanelMedia(input, key) {
   }
 
   function init() {
-    const vc = visibleCount();
+    const gap = gapPx();
+    const vc = Math.min(visibleCount(), Math.max(1, totalSlots()));
     const vw = viewport.offsetWidth;
-    const slotW = Math.floor((vw - GAP * (vc - 1)) / vc);
+    const slotW = Math.floor((vw - gap * (vc - 1)) / vc);
     track.querySelectorAll('.leader-slot').forEach(function(slot) {
       slot.style.width = slotW + 'px';
       slot.style.minWidth = slotW + 'px';
     });
-    stepPx = slotW + GAP;
+    stepPx = slotW + gap;
+    updateArrows();
     goTo(current);
   }
 
-  function totalSlots() { return track.querySelectorAll('.leader-slot').length; }
+  // Only slots actually rendered — hidden extra slots must not create empty scroll room
+  function totalSlots() {
+    var all = track.querySelectorAll('.leader-slot');
+    var n = 0;
+    for (var i = 0; i < all.length; i++) {
+      if (getComputedStyle(all[i]).display !== 'none') n++;
+    }
+    return n;
+  }
+
+  function maxIndex() {
+    return Math.max(0, totalSlots() - Math.min(visibleCount(), totalSlots()));
+  }
+
+  function updateArrows() {
+    var hide = maxIndex() === 0;
+    ['leadersPrev', 'leadersNext'].forEach(function(id) {
+      var b = document.getElementById(id);
+      if (b) b.style.display = hide ? 'none' : '';
+    });
+  }
 
   function goTo(idx) {
-    const max = Math.max(0, totalSlots() - visibleCount());
+    const max = maxIndex();
     current = Math.max(0, Math.min(idx, max));
     track.style.transform = 'translateX(-' + (current * stepPx) + 'px)';
   }
 
   function startAuto() {
     autoTimer = setInterval(function() {
-      const max = totalSlots() - visibleCount();
+      const max = maxIndex();
       goTo(current >= max ? 0 : current + 1);
     }, 3200);
   }
