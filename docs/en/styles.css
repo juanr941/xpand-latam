@@ -117,11 +117,13 @@ section{padding:clamp(56px,7vw,104px) 0}
 .nav a{font-size:15px;font-weight:540;color:var(--ink-2);letter-spacing:-.01em}
 .nav a:hover{color:var(--navy);text-decoration:none}
 .nav .btn{margin-left:6px}
+.nav a.btn-navy,.nav a.btn-navy:hover{color:#fff}
 .burger{display:none;margin-left:auto;background:none;border:0;padding:8px;cursor:pointer;color:var(--ink)}
 .mobnav{display:none;border-top:1px solid var(--line-2);background:#fff;padding:14px 24px 22px}
 .mobnav.open{display:block}
 .mobnav a{display:block;padding:11px 0;font-size:16px;font-weight:550;color:var(--ink-2);border-bottom:1px solid var(--line-2)}
-.mobnav .btn{margin-top:16px;width:100%}
+.mobnav .btn{margin-top:16px;width:100%;border-bottom:none}
+.mobnav a.btn-navy,.mobnav a.btn-navy:hover{color:#fff}
 
 /* ---------- hero ---------- */
 .hero{
@@ -165,8 +167,9 @@ section{padding:clamp(56px,7vw,104px) 0}
 .logos{padding:38px 0 42px;border-bottom:1px solid var(--line-2);background:#fff}
 .logos-lbl{text-align:center;font-size:12.5px;font-weight:620;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3);margin-bottom:26px}
 .logos-row{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:clamp(26px,4.5vw,56px)}
-.logos-row img{height:34px;width:auto;object-fit:contain;filter:grayscale(1);opacity:.52;transition:all .25s var(--ease)}
-.logos-row img:hover{filter:grayscale(0);opacity:1}
+.logos-row img{height:42px;width:auto;object-fit:contain;filter:grayscale(.3) contrast(1.05);opacity:.92;transition:all .25s var(--ease)}
+.logos-row img:hover{filter:grayscale(0) contrast(1);opacity:1}
+@media(hover:none){.logos-row img{filter:grayscale(0);opacity:1}}
 
 /* ---------- generic card grid ---------- */
 .grid{display:grid;gap:20px}
@@ -271,6 +274,7 @@ section{padding:clamp(56px,7vw,104px) 0}
   background:var(--bg-3);box-shadow:var(--sh-1);
 }
 .gal-item.tall{grid-row:span 2;aspect-ratio:1/2.07}
+.gal-item.wide{grid-column:1/-1;aspect-ratio:2.7/1}
 .gal-item img{width:100%;height:100%;object-fit:cover;transition:transform .5s var(--ease)}
 .gal-item:hover img{transform:scale(1.045)}
 .gal-cap{
@@ -387,6 +391,7 @@ body{padding-bottom:46px}
   .g4,.svc,.steps,.price-grid,.team,.off,.stats{grid-template-columns:repeat(2,1fr)}
   .gal{grid-template-columns:repeat(2,1fr)}
   .gal-item.tall{grid-row:span 1;aspect-ratio:1/1}
+  .gal-item.wide{aspect-ratio:2.2/1}
   .cta-band{grid-template-columns:1fr}
   .cta-band .btn-row{justify-content:flex-start}
   .ftr-grid{grid-template-columns:1fr 1fr}
@@ -397,6 +402,8 @@ body{padding-bottom:46px}
   .wrap,.wrap-narrow,.hdr-in{padding-left:16px;padding-right:16px}
   .btn{width:100%}
   .hero-cta .btn,.btn-row .btn{width:100%}
+  .gal{grid-template-columns:1fr}
+  .gal-item.wide{aspect-ratio:1.7/1}
   .cmp thead th:first-child{width:38%}
   .cmp th,.cmp td{padding:11px 12px;font-size:14.5px}
   .ftr-grid{grid-template-columns:1fr}
